@@ -90,7 +90,7 @@ export default function Feedback({ hospitalConfig, submitFeedback, goHome }) {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/feedback',
+        `${process.env.REACT_APP_API_URL}/api/feedback`,
         {
           method: 'POST',
           headers: {

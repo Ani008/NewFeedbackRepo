@@ -174,7 +174,7 @@ export default function App() {
     const loadHospitalConfig = async () => {
       try {
         const response = await fetch(
-          'http://localhost:5000/api/admin/departments/full'
+          `${process.env.REACT_APP_API_URL}/api/admin/departments/full`
         );
 
         const result = await response.json();
@@ -237,7 +237,7 @@ export default function App() {
   const handleNewFeedback = async (newFeedback) => {
     try {
       const response = await fetch(
-        'http://localhost:5000/api/feedback',
+        `${process.env.REACT_APP_API_URL}/api/feedback`,
         {
           method: 'POST',
           headers: {

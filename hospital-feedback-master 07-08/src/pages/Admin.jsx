@@ -145,7 +145,7 @@ export default function Admin({
     const fetchDashboardData = async () => {
       try {
         const response = await fetch(
-          'http://localhost:5000/api/admin/dashboard'
+          `${process.env.REACT_APP_API_URL}/api/admin/dashboard`
         );
 
         const result = await response.json();
@@ -169,7 +169,7 @@ export default function Admin({
     const fetchFeedbacks = async () => {
       try {
         const response = await fetch(
-          'http://localhost:5000/api/admin/feedbacks'
+          `${process.env.REACT_APP_API_URL}/api/admin/feedbacks`
         );
 
         const result = await response.json();
@@ -192,7 +192,7 @@ export default function Admin({
   const fetchDepartments = async () => {
     try {
       const response = await fetch(
-        'http://localhost:5000/api/admin/departments/full'
+        `${process.env.REACT_APP_API_URL}/api/admin/departments/full`
       );
 
       const result = await response.json();
@@ -621,7 +621,7 @@ export default function Admin({
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/departments',
+        `${process.env.REACT_APP_API_URL}/api/departments`,
         {
           method: 'POST',
 
@@ -690,7 +690,7 @@ export default function Admin({
       console.log('Deleting department:', deptId, deptName);
 
       const response = await fetch(
-        `http://localhost:5000/api/departments/${deptId}`,
+        `${process.env.REACT_APP_API_URL}/api/departments/${deptId}`,
         {
           method: 'DELETE'
         }
@@ -764,7 +764,7 @@ export default function Admin({
       console.log('Saving question:', questionData);
 
       const response = await fetch(
-        'http://localhost:5000/api/admin/questions',
+        `${process.env.REACT_APP_API_URL}/api/admin/questions`,
         {
           method: 'POST',
           headers: {
@@ -871,7 +871,7 @@ export default function Admin({
       );
 
       const response = await fetch(
-        `http://localhost:5000/api/questions/${editingQuestion.questionId}`,
+        `${process.env.REACT_APP_API_URL}/api/questions/${editingQuestion.questionId}`,
         {
           method: 'PUT',
 
