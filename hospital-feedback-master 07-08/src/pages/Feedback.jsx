@@ -534,7 +534,6 @@ export default function Feedback({ hospitalConfig, submitFeedback, goHome }) {
                         <div
                           className="p-2 rounded-3 transition-all d-flex flex-column align-items-center"
                           style={{
-                            borderTop: '3px solid #dc2626',
                             backgroundColor: formData.recommendScore !== null && formData.recommendScore <= 6 ? 'rgba(220, 38, 38, 0.05)' : 'transparent',
                             opacity: formData.recommendScore !== null && formData.recommendScore <= 6 ? 1 : 0.4,
                             transition: 'all 0.3s'
@@ -551,7 +550,6 @@ export default function Feedback({ hospitalConfig, submitFeedback, goHome }) {
                         <div
                           className="p-2 rounded-3 transition-all d-flex flex-column align-items-center"
                           style={{
-                            borderTop: '3px solid #6b7280',
                             backgroundColor: formData.recommendScore !== null && (formData.recommendScore === 7 || formData.recommendScore === 8) ? 'rgba(107, 114, 128, 0.05)' : 'transparent',
                             opacity: formData.recommendScore !== null && (formData.recommendScore === 7 || formData.recommendScore === 8) ? 1 : 0.4,
                             transition: 'all 0.3s'
@@ -568,7 +566,6 @@ export default function Feedback({ hospitalConfig, submitFeedback, goHome }) {
                         <div
                           className="p-2 rounded-3 transition-all d-flex flex-column align-items-center"
                           style={{
-                            borderTop: '3px solid #eab308',
                             backgroundColor: formData.recommendScore !== null && formData.recommendScore >= 9 ? 'rgba(234, 179, 8, 0.05)' : 'transparent',
                             opacity: formData.recommendScore !== null && formData.recommendScore >= 9 ? 1 : 0.4,
                             transition: 'all 0.3s'

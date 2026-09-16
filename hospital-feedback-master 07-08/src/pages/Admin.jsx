@@ -1411,16 +1411,16 @@ export default function Admin({
                 <span
                   className="fw-bold fs-4"
                   style={{
-                    color: '#eab308'
+                    color: '#dc2626'
                   }}
                 >
                   {
-                    chartData.promotersPct
+                    chartData.detractorsPct
                   }%
                 </span>
 
                 <span className="d-block text-muted small fw-semibold">
-                  😄 Promoters
+                  😠 Detractors
                 </span>
 
               </div>
@@ -1446,16 +1446,16 @@ export default function Admin({
                 <span
                   className="fw-bold fs-4"
                   style={{
-                    color: '#dc2626'
+                    color: '#eab308'
                   }}
                 >
                   {
-                    chartData.detractorsPct
+                    chartData.promotersPct
                   }%
                 </span>
 
                 <span className="d-block text-muted small fw-semibold">
-                  😠 Detractors
+                  😄 Promoters
                 </span>
 
               </div>
@@ -1473,11 +1473,11 @@ export default function Admin({
               <div
                 className="progress-bar"
                 style={{
-                  width: `${chartData.promotersPct}%`,
+                  width: `${chartData.detractorsPct}%`,
                   backgroundColor:
-                    '#eab308'
+                    '#dc2626'
                 }}
-                title={`Promoters: ${chartData.promotersPct}%`}
+                title={`Detractors: ${chartData.detractorsPct}%`}
               ></div>
 
 
@@ -1495,11 +1495,11 @@ export default function Admin({
               <div
                 className="progress-bar"
                 style={{
-                  width: `${chartData.detractorsPct}%`,
+                  width: `${chartData.promotersPct}%`,
                   backgroundColor:
-                    '#dc2626'
+                    '#eab308'
                 }}
-                title={`Detractors: ${chartData.detractorsPct}%`}
+                title={`Promoters: ${chartData.promotersPct}%`}
               ></div>
 
             </div>
@@ -1514,14 +1514,14 @@ export default function Admin({
             >
 
               <div className="col-md-4">
-                <div className="p-2 border-start border-warning border-3 bg-light rounded-end h-100">
+                <div className="p-2 border-start border-danger border-3 bg-light rounded-end h-100">
 
                   <strong>
-                    Promoters (9-10):
+                    Detractors (0-6):
                   </strong>
 
                   {' '}
-                  Highly satisfied patients who had a positive experience and are likely to recommend.
+                  Dissatisfied patients who had a poor experience and are unlikely to recommend.
 
                 </div>
               </div>
@@ -1542,14 +1542,14 @@ export default function Admin({
 
 
               <div className="col-md-4">
-                <div className="p-2 border-start border-danger border-3 bg-light rounded-end h-100">
+                <div className="p-2 border-start border-warning border-3 bg-light rounded-end h-100">
 
                   <strong>
-                    Detractors (0-6):
+                    Promoters (9-10):
                   </strong>
 
                   {' '}
-                  Dissatisfied patients who had a poor experience and are unlikely to recommend.
+                  Highly satisfied patients who had a positive experience and are likely to recommend.
 
                 </div>
               </div>

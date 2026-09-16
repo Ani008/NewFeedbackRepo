@@ -7,10 +7,11 @@ const Feedback = require('./models/Feedback'); // IMPORTANT
 const adminRoutes = require('./routes/adminroutes');
 const Department = require('./models/Department');
 const Question = require('./models/Question');
-const feedbackRoutes = require('./routes/feedbackRoutes');
+const feedbackRoutes = require('./routes/feedbackroutes');
 
 const departmentRoutes = require('./routes/departmentroutes');
 const questionRoutes = require('./routes/questionroutes');
+const seedDatabase = require('./seed');
 // Model relationships
 Department.hasMany(Question, {
   foreignKey: 'departmentId',
@@ -37,8 +38,9 @@ app.get('/', (req, res) => {
 const PORT = process.env.PORT || 5000;
 console.log('Connected DB:', sequelize.config.database);
 sequelize.sync()
-  .then(() => {
+  .then(async () => {
     console.log('Database & tables synced successfully');
+    await seedDatabase();
 
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
