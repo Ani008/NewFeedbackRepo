@@ -1022,10 +1022,11 @@ export default function Admin({
   const exportCSV = (
     targetDept = 'ALL'
   ) => {
+    const liveFeedbacks = adminFeedbacks.length > 0 ? adminFeedbacks : feedbacks;
     const dataToExport =
       targetDept === 'ALL'
-        ? feedbacks
-        : feedbacks.filter(
+        ? liveFeedbacks
+        : liveFeedbacks.filter(
           f =>
             f.feedbackType ===
             targetDept
