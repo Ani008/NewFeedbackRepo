@@ -1016,6 +1016,33 @@ export default function Admin({
   };
 
   // =========================================================
+  // DELETE SUBMISSION (server + UI)
+  // =========================================================
+
+  const handleDeleteSubmission = async (id) => {
+    try {
+      const response = await fetch(
+        `${process.env.REACT_APP_API_URL}/api/feedback/${id}`,
+        { method: 'DELETE' }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        alert(result.message || 'Failed to delete submission');
+        return;
+      }
+
+      setAdminFeedbacks((prev) => prev.filter((x) => x.id !== id));
+
+      if (deleteFeedback) deleteFeedback(id);
+    } catch (error) {
+      console.error('Delete submission error:', error);
+      alert('Server connection failed');
+    }
+  };
+
+  // =========================================================
   // EXPORT CSV
   // =========================================================
 
@@ -2706,7 +2733,7 @@ export default function Admin({
                                 deleteConfigItem(
                                   `Permanently delete submission ${f.id}?`,
                                   () =>
-                                    deleteFeedback(
+                                    handleDeleteSubmission(
                                       f.id
                                     )
                                 )
